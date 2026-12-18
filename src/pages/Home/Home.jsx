@@ -30,9 +30,9 @@ const Home = ({ setActiveSection }) => {
       <div className="w-full max-w-[1200px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center flex-1">
         {/* Left Content (Text) */}
         <div className="flex flex-col items-start pr-0 lg:pr-8 py-8">
-          <Reveal direction="down" delay={0.1}>
+          {/* <Reveal direction="down" delay={0.1}>
             <span className="font-mono text-xs uppercase tracking-widest text-neutral-400 mb-6 block">// WELCOME PORTFOLIO</span>
-          </Reveal>
+          </Reveal> */}
           
           <Reveal direction="up" delay={0.2}>
             <h1 className="font-sans font-medium text-4xl sm:text-5xl md:text-[52px] leading-[1.15] text-neutral-500 tracking-tight mb-6">
@@ -92,7 +92,7 @@ const Home = ({ setActiveSection }) => {
             <Dribbble size={18} />
           </a>
         </div>
-        <span className="font-mono text-[10px] text-neutral-400">// SCROLL DOWN TO EXPLORE</span>
+        <span className="font-mono text-[10px] text-neutral-400">// THE NEXT LEVEL IS JUST BELOW</span>
       </Reveal>
     </section>
   );

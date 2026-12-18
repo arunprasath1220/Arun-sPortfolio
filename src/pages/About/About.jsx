@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import resumePdf from "../../assets/Arun's-Resume.pdf";
+import resumePdf from "../../assets/Arun's-Resume-5.pdf";
 import Reveal from '../../components/Reveal/Reveal';
+import SkillsLineGraph from '../../components/SkillsLineGraph/SkillsLineGraph';
 
 const About = () => {
+  // `color` is only used for the hover highlight on the line graph.
   const skills = [
-    { name: 'REACT', percentage: 90 },
-    { name: 'NODE.JS', percentage: 85 },
-    { name: 'EXPRESS', percentage: 80 },
-    { name: 'SYSTEM DESIGN', percentage: 70 },
+    { name: 'REACT', percentage: 90, color: '#22b8e0' },
+    { name: 'NODE.JS', percentage: 85, color: '#4caf50' },
+    { name: 'EXPRESS', percentage: 80, color: '#f5a623' },
+    { name: 'SYSTEM DESIGN', percentage: 70, color: '#a78bfa' },
   ];
 
   const education = [
@@ -15,7 +17,7 @@ const About = () => {
       year: '2024 – 2028',
       institution: 'Bannari Amman Institute of Technology, Anna University',
       role: 'Bachelor of Engineering in Computer Science and Engineering',
-      desc: 'CGPA: 8.23/10',
+      desc: 'CGPA: 8.25/10',
     },
     {
       year: '2024',
@@ -33,9 +35,9 @@ const About = () => {
 
   const experience = [
     {
-      year: 'Mar 2026 – Present',
+      year: 'Mar 2026 – Oct 2026',
       company: 'Personalized Skill Team (PS), Bannari Amman Institute of Technology',
-      role: 'Student Intern',
+      role: 'Intern',
       desc: '• Contributed to institutional web applications with React, Node.js, Express & MySQL.\n• Built backend modules, REST APIs, and improved academic management systems.',
     },
     {
@@ -94,27 +96,8 @@ const About = () => {
               From architecting full-stack systems to solving real-world problems live at the pitch, I bring both engineering depth and on-the-spot clarity.
             </p>
 
-            {/* Custom Styled Skill Bars */}
-            <div className="flex flex-col gap-8">
-              {skills.map((skill, index) => (
-                <div key={index} className="flex flex-col gap-2 relative">
-                  <span className="text-xs font-bold text-neutral-800 tracking-widest uppercase">{skill.name}</span>
-                  <div className="w-full h-1 bg-neutral-200 relative mt-1">
-                    <div 
-                      className="h-full bg-neutral-900 transition-all duration-1000 ease-out" 
-                      style={{ width: `${skill.percentage}%` }}
-                    ></div>
-                    {/* Tooltip percentage box aligning with the bar end */}
-                    <span 
-                      style={{ left: `calc(${skill.percentage}% - 16px)` }} 
-                      className="absolute -top-6 bg-neutral-900 text-white px-1.5 py-0.5 text-[10px] font-mono leading-none rounded-sm border border-neutral-800"
-                    >
-                      {skill.percentage}%
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
+            {/* Expertise line graph */}
+            <SkillsLineGraph data={skills} />
           </Reveal>
         </div>
 

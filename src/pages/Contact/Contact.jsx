@@ -2,15 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, MessageSquare, AlertCircle } from 'lucide-react';
 import Reveal from '../../components/Reveal/Reveal';
 
+// Where the "Send Message" form delivers to (also shown in the contact card).
+const CONTACT_EMAIL = 'arunprasath2428@gmail.com';
+
 const Contact = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  
+
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
   const [isPhoneBlinking, setIsPhoneBlinking] = useState(false);
 
   useEffect(() => {
@@ -49,28 +51,40 @@ const Contact = () => {
       return;
     }
 
-    setLoading(true);
+    // Hand the visitor's input over to an email compose page, pre-filled.
+    const mailSubject = subject.trim() || `Portfolio enquiry from ${name.trim()}`;
+    const mailBody = `${message.trim()}\n\n--\nName: ${name.trim()}\nEmail: ${email.trim()}`;
+    const params = `subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
+    // Phones: open the native mail app. Desktops: open Gmail's compose page in a new tab
+    // (a plain mailto: does nothing on desktops with no mail client set up).
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = `mailto:${CONTACT_EMAIL}?${params}`;
+    } else {
+      const composeWindow = window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`,
+        '_blank'
+      );
+      if (!composeWindow) {
+        setError('Your browser blocked the email window. Please allow pop-ups for this site and try again.');
+        return;
+      }
+      composeWindow.opener = null;
+    }
+
+    setSuccess(true);
     setTimeout(() => {
-      setLoading(false);
-      setSuccess(true);
-      setName('');
-      setEmail('');
-      setSubject('');
-      setMessage('');
-      
-      setTimeout(() => {
-        setSuccess(false);
-      }, 6000);
-    }, 1500);
+      setSuccess(false);
+    }, 6000);
   };
 
   const contactDetails = [
     {
       icon: <Mail size={20} className="stroke-1" />,
       label: 'EMAIL',
-      value: 'arunprasath2428@gmail.com',
-      link: 'mailto:arunprasath2428@gmail.com',
+      value: CONTACT_EMAIL,
+      link: `mailto:${CONTACT_EMAIL}`,
     },
     {
       icon: <Phone size={20} className="stroke-1" />,
@@ -191,7 +205,7 @@ const Contact = () => {
             
             {success && (
               <div className="bg-green-950/5 border border-green-500/20 text-green-600 p-3.5 rounded-none text-xs font-bold uppercase tracking-wider">
-                <span>Your message has been sent successfully! I will get back to you shortly.</span>
+                <span>Your email is ready with your details filled in. Review it and press Send to deliver your message.</span>
               </div>
             )}
 
@@ -203,8 +217,7 @@ const Contact = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Harry"
-                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider uppercase focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
-                disabled={loading}
+                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
                 required
               />
             </div>
@@ -217,8 +230,7 @@ const Contact = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="harry@example.com"
-                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider uppercase focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
-                disabled={loading}
+                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
                 required
               />
             </div>
@@ -231,8 +243,7 @@ const Contact = () => {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g. Design Partnership"
-                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider uppercase focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
-                disabled={loading}
+                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
               />
             </div>
 
@@ -244,19 +255,14 @@ const Contact = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write your message..."
                 rows="5"
-                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider uppercase focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none resize-none"
-                disabled={loading}
+                className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none resize-none"
                 required
               ></textarea>
             </div>
 
-            <button type="submit" className="w-full flex items-center justify-center gap-2 bg-neutral-900 text-white border border-neutral-900 py-3.5 px-8 text-xs font-bold uppercase tracking-widest hover:bg-transparent hover:text-neutral-900 transition-colors duration-300 cursor-pointer mt-2" disabled={loading}>
-              {loading ? 'Sending...' : (
-                <>
-                  <span>Send Message</span>
-                  <Send size={14} className="shrink-0" />
-                </>
-              )}
+            <button type="submit" className="w-full flex items-center justify-center gap-2 bg-neutral-900 text-white border border-neutral-900 py-3.5 px-8 text-xs font-bold uppercase tracking-widest hover:bg-transparent hover:text-neutral-900 transition-colors duration-300 cursor-pointer mt-2">
+              <span>Send Message</span>
+              <Send size={14} className="shrink-0" />
             </button>
           </form>
         </Reveal>

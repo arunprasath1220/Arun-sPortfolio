@@ -24,7 +24,7 @@ const Navbar = ({ activeSection, setActiveSection }) => {
     { label: 'SERVICES', id: 'services' },
     { label: 'WORKS', id: 'works' },
     { label: 'FEEDBACK', id: 'feedback' },
-    { label: 'BLOG', id: 'blog' },
+    { label: 'H&I', id: 'blog' },
     { label: 'CONTACT', id: 'contact' },
   ];
 
