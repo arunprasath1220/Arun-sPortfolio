@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 // Layout constants (px). Top padding leaves room for the hover tooltip.
-const HEIGHT = 300;
-const PAD = { top: 52, right: 20, bottom: 52, left: 44 };
+const HEIGHT = 282;
+const PAD = { top: 44, right: 20, bottom: 46, left: 44 };
 const TICKS = [0, 25, 50, 75, 100];
 
 // Mild greys used for every label so they read as secondary to the black line.

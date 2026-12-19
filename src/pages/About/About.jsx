@@ -63,7 +63,7 @@ const About = () => {
         </Reveal>
 
         {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-10">
           
           {/* Left Column: Bio */}
           <Reveal direction="right" delay={0.2} className="flex flex-col gap-6">
@@ -102,7 +102,7 @@ const About = () => {
         </div>
 
         {/* Education & Experience Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 border-t border-neutral-100 pt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 border-t border-neutral-100 pt-10">
           
           {/* Education */}
           <Reveal direction="up" delay={0.2}>
