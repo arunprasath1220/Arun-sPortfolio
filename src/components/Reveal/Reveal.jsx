@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const Reveal = ({ children, delay = 0, direction = 'up', className = '', duration = 0.8 }) => {
+const Reveal = ({ children, delay = 0, direction = 'up', className = '', duration = 0.8, rootMargin = '0px 0px -50px 0px' }) => {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -14,7 +14,7 @@ const Reveal = ({ children, delay = 0, direction = 'up', className = '', duratio
       },
       {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin
       }
     );
 
