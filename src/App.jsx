@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar/Navbar';
+import Footer from './components/Footer/Footer';
 import Home from './pages/Home/Home';
 import About from './pages/About/About';
 import Services from './pages/Services/Services';
@@ -63,18 +64,8 @@ function App() {
         <Contact />
       </main>
 
-      {/* Elegant Muted Footer */}
-      <footer className="w-full border-t border-border-color bg-bg-primary py-10 mt-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center w-full max-w-[1200px] mx-auto px-8 gap-4 md:gap-0">
-          <p className="font-mono text-xs text-text-muted">
-            © {new Date().getFullYear()} ARUN. ALL RIGHTS RESERVED.
-          </p>
-          <div className="flex flex-col md:flex-row gap-2 md:gap-8 items-center">
-            {/* <span className="font-mono text-xs text-text-muted">// DESIGNED IN B&W</span> */}
-            <span className="font-mono text-xs text-text-muted">// BUILT WITH REACT + TAILWIND</span>
-          </div>
-        </div>
-      </footer>
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

@@ -23,7 +23,7 @@ const Navbar = ({ activeSection, setActiveSection }) => {
     { label: 'ABOUT', id: 'about' },
     { label: 'SERVICES', id: 'services' },
     { label: 'WORKS', id: 'works' },
-    { label: 'FEEDBACK', id: 'feedback' },
+    { label: 'MINDSET', id: 'feedback' },
     { label: 'H&I', id: 'blog' },
     { label: 'CONTACT', id: 'contact' },
   ];
