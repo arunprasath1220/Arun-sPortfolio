@@ -1,6 +1,6 @@
 import React from 'react';
 import { Github, Linkedin, Dribbble } from 'lucide-react';
-import profileImg from '../../assets/profile_img3.png';
+import profileImg from '../../assets/portrait_cutout.webp';
 import Reveal from '../../components/Reveal/Reveal';
 
 const Home = ({ setActiveSection }) => {
@@ -58,18 +58,18 @@ const Home = ({ setActiveSection }) => {
         </div>
 
         {/* Right Content */}
-        <Reveal direction="left" delay={0.3} className="relative flex justify-end items-center h-full w-full min-h-[420px] lg:min-h-[480px]">
-          <div className="relative w-full h-full max-h-[500px] flex items-center justify-end overflow-hidden">
+        <Reveal direction="left" delay={0.3} className="relative flex justify-end items-center h-full w-full min-h-[420px] lg:min-h-[540px]">
+          <div className="relative w-full h-full max-h-[540px] flex items-center justify-end overflow-hidden">
             {/* Soft left gradient fade mask matching reference screenshot */}
-            <div className="absolute top-0 bottom-0 left-0 w-32 sm:w-48 h-full bg-gradient-to-r from-[#fcfcfc] via-[#fcfcfc]/75 to-transparent z-10 pointer-events-none"></div>
-            
+            <div className="absolute top-0 bottom-0 left-0 w-32 sm:w-48 h-full bg-linear-to-r/srgb from-[#fcfcfc] via-[#fcfcfc]/75 to-transparent z-10 pointer-events-none"></div>
+
             {/* Slight bottom gradient fade to merge image seamlessly into the page */}
-            <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-24 bg-gradient-to-t from-[#fcfcfc] via-[#fcfcfc]/60 to-transparent z-10 pointer-events-none"></div>
-            
-            <img 
-              src={profileImg} 
+            <div className="absolute bottom-0 left-0 right-0 h-8 sm:h-10 bg-linear-to-t/srgb from-[#fcfcfc] via-[#fcfcfc]/50 to-transparent z-10 pointer-events-none"></div>
+
+            <img
+              src={profileImg}
               alt="Arun Portrait"
-              className="w-full h-full object-cover object-center grayscale brightness-[1.02] contrast-[1.05]"
+              className="w-full h-full object-contain object-right"
             />
           </div>
         </Reveal>
