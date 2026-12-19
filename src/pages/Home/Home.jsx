@@ -58,8 +58,15 @@ const Home = ({ setActiveSection }) => {
         </div>
 
         {/* Right Content */}
-        <Reveal direction="left" delay={0.3} className="relative flex justify-end items-center h-full w-full min-h-[420px] lg:min-h-[540px]">
+        <div className="relative isolate flex justify-end items-center h-full w-full min-h-[420px] lg:min-h-[540px]">
           <div className="relative w-full h-full max-h-[540px] flex items-center justify-end overflow-hidden">
+            {/* Hero backdrop: soft spotlight (delete this div to revert) */}
+            <div
+              aria-hidden="true"
+              className="absolute top-0 right-0 -z-10 w-[75%] h-full pointer-events-none"
+              style={{ background: 'radial-gradient(closest-side ellipse at 50% 45%, #e8e8e8 0%, #f1f1f1 40%, rgba(252,252,252,0) 100%)' }}
+            />
+
             {/* Soft left gradient fade mask matching reference screenshot */}
             <div className="absolute top-0 bottom-0 left-0 w-32 sm:w-48 h-full bg-linear-to-r/srgb from-[#fcfcfc] via-[#fcfcfc]/75 to-transparent z-10 pointer-events-none"></div>
 
@@ -72,7 +79,7 @@ const Home = ({ setActiveSection }) => {
               className="w-full h-full object-contain object-right"
             />
           </div>
-        </Reveal>
+        </div>
       </div>
 
       <Reveal direction="up" delay={0.5} className="w-full max-w-[1200px] mx-auto px-8 mt-12 flex justify-between items-center border-t border-neutral-100 pt-6">
