@@ -58,7 +58,7 @@ const Home = ({ setActiveSection }) => {
         </div>
 
         {/* Right Content */}
-        <div className="relative isolate flex justify-end items-center h-full w-full min-h-[420px] lg:min-h-0 lg:h-[clamp(380px,calc(100vh-223px),540px)]">
+        <div className="max-lg:hidden relative isolate flex justify-end items-center h-full w-full min-h-[420px] lg:min-h-0 lg:h-[clamp(380px,calc(100vh-223px),540px)]">
           <div className="relative w-full h-full max-h-[540px] flex items-center justify-end overflow-hidden">
             {/* Hero backdrop: soft spotlight (delete this div to revert) */}
             <div

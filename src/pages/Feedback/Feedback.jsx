@@ -168,8 +168,8 @@ const Feedback = () => {
             <div className="w-16 h-[1px] bg-white/30 mt-[-8px] mb-4"></div>
 
             {/* Testimonial area with fixed height to prevent layout shifting */}
-            <div className="h-[190px] flex flex-col justify-between w-full">
-              <div key={activeIndex} className="flex flex-col justify-between h-full w-full">
+            <div className="h-[190px] max-sm:h-auto max-sm:min-h-[300px] flex flex-col justify-between w-full">
+              <div key={activeIndex} className="flex flex-col justify-between h-full max-sm:flex-1 max-sm:gap-4 w-full">
                 <div className="flex gap-4 items-start">
                   <div className="text-neutral-300 shrink-0 pt-1">
                     <Quote size={40} className="stroke-1" />
@@ -179,7 +179,7 @@ const Feedback = () => {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-white/15 pt-4 pl-14 animate-cinematic-author">
+                <div className="flex items-center justify-between border-t border-white/15 pt-4 pl-14 max-sm:pl-0 max-sm:flex-col max-sm:items-start max-sm:gap-2 animate-cinematic-author">
                   <span className="text-white text-xs font-bold tracking-widest uppercase">
                     {feedbacks[activeIndex].name}, <span className="font-medium text-neutral-300">{feedbacks[activeIndex].role}</span>
                   </span>
@@ -191,7 +191,7 @@ const Feedback = () => {
             </div>
 
             {/* Square Clickable Avatars Grid row with auto-selection & 10s progress bar */}
-            <div className="flex gap-3 pl-14">
+            <div className="flex gap-3 pl-14 max-sm:pl-0 max-sm:mt-2">
               {feedbacks.map((fb, idx) => (
                 <button
                   key={fb.id}

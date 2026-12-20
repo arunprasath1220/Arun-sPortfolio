@@ -130,7 +130,7 @@ const Contact = () => {
                   href={detail.link} 
                   key={idx} 
                   id={isPhone ? 'phone-card' : undefined}
-                  className={`flex items-center gap-5 bg-white border border-neutral-200 p-5 rounded-none hover:border-neutral-950 hover:translate-x-1 transition-all duration-200 ${
+                  className={`flex items-center gap-5 max-sm:gap-3 bg-white border border-neutral-200 p-5 max-sm:p-4 rounded-none hover:border-neutral-950 hover:translate-x-1 transition-all duration-200 ${
                     isPhone && isPhoneBlinking ? 'animate-blink-card' : ''
                   }`} 
                   target="_blank" 
@@ -139,9 +139,9 @@ const Contact = () => {
                   <div className="w-11 h-11 bg-neutral-50 border border-neutral-200 text-neutral-900 rounded-full flex items-center justify-center shrink-0 shadow-xs">
                     {detail.icon}
                   </div>
-                  <div className="flex flex-col justify-center">
+                  <div className="flex flex-col justify-center max-sm:min-w-0">
                     <span className="font-mono text-[9px] text-neutral-400 font-bold tracking-widest uppercase leading-tight">{detail.label}</span>
-                    <h4 className="text-sm font-bold text-neutral-950 mt-0.5 leading-snug">{detail.value}</h4>
+                    <h4 className="text-sm font-bold text-neutral-950 mt-0.5 leading-snug max-sm:break-all max-sm:text-[13px]">{detail.value}</h4>
                   </div>
                 </a>
               );
@@ -216,7 +216,7 @@ const Contact = () => {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Harry"
+                placeholder="Anusuya"
                 className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
                 required
               />
@@ -229,7 +229,7 @@ const Contact = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="harry@example.com"
+                placeholder="anusuya@example.com"
                 className="bg-neutral-50 border border-neutral-200 text-neutral-800 p-3 rounded-none text-xs font-semibold tracking-wider focus:border-neutral-950 focus:bg-white transition-all duration-200 outline-none"
                 required
               />
